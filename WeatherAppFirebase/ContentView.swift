@@ -1,24 +1,16 @@
-//
-//  ContentView.swift
-//  WeatherAppFirebase
-//
-//  Created by Dinmukhammed  on 07.02.2026.
-//
-
 import SwiftUI
 
 struct ContentView: View {
-    var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
-    }
-}
 
-#Preview {
-    ContentView()
+    @EnvironmentObject var authService: AuthService
+
+    var body: some View {
+        Group {
+            if authService.user == nil {
+                AuthView()
+            } else {
+                HomeView()
+            }
+        }
+    }
 }

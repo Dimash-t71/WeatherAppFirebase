@@ -1,17 +1,19 @@
-//
-//  WeatherAppFirebaseApp.swift
-//  WeatherAppFirebase
-//
-//  Created by Dinmukhammed  on 07.02.2026.
-//
-
 import SwiftUI
+import Firebase
 
 @main
 struct WeatherAppFirebaseApp: App {
+
+    @StateObject private var authService = AuthService()
+
+    init() {
+        FirebaseApp.configure()
+    }
+
     var body: some Scene {
         WindowGroup {
             ContentView()
+                .environmentObject(authService)
         }
     }
 }
